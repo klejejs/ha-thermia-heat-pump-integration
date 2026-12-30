@@ -17,6 +17,7 @@ Platform | Description
 `binary_sensor` | Operational and power status binary sensors
 `sensor` | Alarms sensor and different heat pump sensors
 `switch` | Hot water and hot water boost switches
+`select` | Hot water mode, on heat pumps that support it
 `action`/`service` | Thermia action/service to generate debug file for issue reporting
 
 ## Supported heat pump models:
