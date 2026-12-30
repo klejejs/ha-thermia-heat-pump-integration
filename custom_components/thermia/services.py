@@ -32,7 +32,7 @@ class ThermiaServicesSetup:
 
     async def async_handle_heat_pump_debug(self, call: ServiceCall):
         """Handle debug service call."""
-        entity_ids = await async_extract_entity_ids(self.hass, call)
+        entity_ids = await async_extract_entity_ids(call)
 
         entity_ids = list(
             filter(lambda entity_id: entity_id.startswith("water_heater."), entity_ids)
