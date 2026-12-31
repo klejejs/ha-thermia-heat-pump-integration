@@ -41,8 +41,8 @@ Open HACS, go to the Integrations view and search for Thermia Heat Pump Integrat
 
 1. Using the tool of choice open the directory (folder) for your HA configuration (where you find `configuration.yaml`).
 2. If you do not have a `custom_components` directory (folder) there, you need to create it.
-3. Download the latest release zip file either from repository releases or using this [link](https://github.com/klejejs/python-thermia-online-api/releases/latest/download/thermia.zip).
-4. Extract the content of the zip file to the `custom_components` directory (folder) in your HA configuration directory (folder).
+3. Download `thermia.zip` from the latest release, either from repository releases or using this [link](https://github.com/klejejs/ha-thermia-heat-pump-integration/releases/latest/download/thermia.zip).
+4. Extract the zip file and copy `custom_components/thermia` from it to the `custom_components` directory (folder) in your HA configuration directory (folder).
 5. Restart Home Assistant.
 
 ## Testing a pre-release
