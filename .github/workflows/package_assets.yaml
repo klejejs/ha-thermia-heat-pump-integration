@@ -12,6 +12,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+      - name: Check that manifest.json has the released version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(jq -r .version custom_components/thermia/manifest.json)
+          if [ "$version" != "$TAG" ]; then
+            echo "::error::manifest.json says $version, but the tag is $TAG"
+            exit 1
+          fi
       - name: Zip release assets
         run: zip -r thermia.zip custom_components
       - name: Upload binaries to release
