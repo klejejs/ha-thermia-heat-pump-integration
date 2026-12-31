@@ -45,6 +45,16 @@ Open HACS, go to the Integrations view and search for Thermia Heat Pump Integrat
 4. Extract the content of the zip file to the `custom_components` directory (folder) in your HA configuration directory (folder).
 5. Restart Home Assistant.
 
+## Testing a pre-release
+
+Pre-releases let you try changes before they are released. HACS doesn't offer them as updates by default.
+
+1. In HACS, open Thermia Heat Pump and select **Redownload** from the menu.
+2. Open **Need a different version?** and select the version marked as pre-release.
+3. Download it and restart Home Assistant.
+
+To go back, do the same and select the latest normal release.
+
 ## Common issues
 
 ### Logging in throws an error
