@@ -18,6 +18,7 @@ from .const import (
     MDI_TIMER_COG_OUTLINE_ICON,
 )
 from .coordinator import ThermiaDataUpdateCoordinator
+from .discovery import async_add_supported_entities
 
 
 async def async_setup_entry(
@@ -28,6 +29,14 @@ async def async_setup_entry(
     """Set up the Thermia sensors."""
 
     coordinator: ThermiaDataUpdateCoordinator = hass.data[DOMAIN][config_entry.entry_id]
+
+    async_add_supported_entities(
+        config_entry, coordinator, async_add_entities, create_sensors
+    )
+
+
+def create_sensors(coordinator: ThermiaDataUpdateCoordinator):
+    """Create the sensors the heat pumps support."""
 
     hass_thermia_sensors = []
 
@@ -394,4 +403,4 @@ async def async_setup_entry(
         for idx, _ in enumerate(coordinator.data.heat_pumps)
     ]
 
-    async_add_entities([*hass_thermia_active_alarms_sensors, *hass_thermia_sensors])
+    return [*hass_thermia_active_alarms_sensors, *hass_thermia_sensors]
