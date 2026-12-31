@@ -12,22 +12,23 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
-      - name: Check that manifest.json has the released version
+      - name: Set the released version in manifest.json
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          version=$(jq -r .version custom_components/thermia/manifest.json)
-          if [ "$version" != "$TAG" ]; then
-            echo "::error::manifest.json says $version, but the tag is $TAG"
-            exit 1
-          fi
+          jq --arg version "$TAG" '.version = $version' custom_components/thermia/manifest.json > manifest.json
+          mv manifest.json custom_components/thermia/manifest.json
+      # HACS unpacks its zip inside custom_components/thermia, so it can't contain that folder
       - name: Zip release assets
-        run: zip -r thermia.zip custom_components
+        run: |
+          zip -r thermia.zip custom_components
+          cd custom_components/thermia
+          zip -r ../../thermia-hacs.zip .
       - name: Upload binaries to release
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: thermia.zip
-          asset_name: thermia.zip
+          file: thermia*.zip
+          file_glob: true
           tag: ${{ github.ref }}
           overwrite: true

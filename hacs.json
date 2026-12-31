@@ -1,5 +1,7 @@
 {
   "name": "Thermia Heat Pump",
+  "zip_release": true,
+  "filename": "thermia-hacs.zip",
   "render_readme": true,
   "homeassistant": "2025.10.0"
 }
