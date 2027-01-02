@@ -9,6 +9,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN
 from .coordinator import ThermiaDataUpdateCoordinator
 from .discovery import async_add_supported_entities
+from .switches.cooling_switch import ThermiaCoolingSwitch
 from .switches.hot_water_switch import ThermiaHotWaterSwitch
 from .switches.hot_water_boost_switch import ThermiaHotWaterBoostSwitch
 from .switches.passive_cooling_switch import ThermiaPassiveCoolingSwitch
@@ -42,5 +43,11 @@ def create_switches(coordinator: ThermiaDataUpdateCoordinator):
 
         if heat_pump.passive_cooling_switch_state is not None:
             hass_thermia_switches.append(ThermiaPassiveCoolingSwitch(coordinator, idx))
+
+        if (
+            heat_pump.cooling_switch_state is not None
+            and not heat_pump.is_cooling_switch_read_only
+        ):
+            hass_thermia_switches.append(ThermiaCoolingSwitch(coordinator, idx))
 
     return hass_thermia_switches

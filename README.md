@@ -16,9 +16,9 @@ Platform | Description
 `water_heater` | Thermia Heat Pump integration
 `binary_sensor` | Operational and power status binary sensors
 `sensor` | Alarms sensor and different heat pump sensors
-`switch` | Hot water, hot water boost and passive cooling switches
+`switch` | Hot water, hot water boost, cooling and passive cooling switches
 `select` | Hot water mode, on heat pumps that support it
-`number` | Target cooling supply line temperature, on heat pumps that support it
+`number` | Hot water start/stop/top-up interval, heating curve, heat stop and target cooling supply line temperature, on heat pumps that support them
 `action`/`service` | Thermia action/service to generate debug file for issue reporting
 
 ## Supported heat pump models:
