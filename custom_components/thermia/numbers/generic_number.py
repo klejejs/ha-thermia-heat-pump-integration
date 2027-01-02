@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from homeassistant.components.number import NumberDeviceClass, NumberEntity
+from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -24,9 +25,9 @@ class ThermiaGenericNumber(
         unique_id_suffix: str,
         value_prop: str,
         setter_name: str,
-        min_value: float,
-        max_value: float,
-        step: float,
+        min_prop: str,
+        max_prop: str,
+        step_prop: str,
         icon: str,
         unit_of_measurement: str | None = None,
         device_class: NumberDeviceClass | None = None,
@@ -38,13 +39,34 @@ class ThermiaGenericNumber(
         self._unique_id_suffix = unique_id_suffix
         self._value_prop = value_prop
         self._setter_name = setter_name
-        self._attr_native_min_value = min_value
-        self._attr_native_max_value = max_value
-        self._attr_native_step = step
+        self._min_prop = min_prop
+        self._max_prop = max_prop
+        self._step_prop = step_prop
         self._attr_icon = icon
         self._attr_native_unit_of_measurement = unit_of_measurement
         self._attr_device_class = device_class
         self._attr_entity_category = entity_category
+        self._update_range()
+
+    def _update_range(self):
+        """Read the allowed range, which can change with other settings."""
+        heat_pump = self.coordinator.data.heat_pumps[self.idx]
+        min_value = getattr(heat_pump, self._min_prop)
+        max_value = getattr(heat_pump, self._max_prop)
+
+        # Keep the last known range when Thermia didn't return one
+        if min_value is None or max_value is None:
+            return
+
+        self._attr_native_min_value = min_value
+        self._attr_native_max_value = max_value
+        self._attr_native_step = getattr(heat_pump, self._step_prop) or 1.0
+
+    @callback
+    def _handle_coordinator_update(self):
+        """Handle updated data from the coordinator."""
+        self._update_range()
+        super()._handle_coordinator_update()
 
     @property
     def available(self):
@@ -79,9 +101,7 @@ class ThermiaGenericNumber(
     @property
     def native_value(self):
         """Return the current register value."""
-        return getattr(
-            self.coordinator.data.heat_pumps[self.idx], self._value_prop, None
-        )
+        return getattr(self.coordinator.data.heat_pumps[self.idx], self._value_prop)
 
     async def async_set_native_value(self, value: float):
         """Update the register value on the heat pump."""

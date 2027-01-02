@@ -334,7 +334,7 @@ def create_sensors(coordinator: ThermiaDataUpdateCoordinator):
                 )
             )
 
-        if getattr(heat_pump, "cooling_operational_time", None) is not None:
+        if heat_pump.cooling_operational_time is not None:
             hass_thermia_sensors.append(
                 ThermiaGenericSensor(
                     coordinator,

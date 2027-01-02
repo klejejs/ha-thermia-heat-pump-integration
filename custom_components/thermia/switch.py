@@ -45,8 +45,8 @@ def create_switches(coordinator: ThermiaDataUpdateCoordinator):
             hass_thermia_switches.append(ThermiaPassiveCoolingSwitch(coordinator, idx))
 
         if (
-            getattr(heat_pump, "cooling_switch_state", None) is not None
-            and not getattr(heat_pump, "is_cooling_switch_read_only", True)
+            heat_pump.cooling_switch_state is not None
+            and not heat_pump.is_cooling_switch_read_only
         ):
             hass_thermia_switches.append(ThermiaCoolingSwitch(coordinator, idx))
 

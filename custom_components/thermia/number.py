@@ -158,17 +158,11 @@ def create_numbers(coordinator: ThermiaDataUpdateCoordinator):
             unit,
             device_class,
         ) in GENERIC_NUMBERS:
-            value = getattr(heat_pump, value_prop, None)
-            min_value = getattr(heat_pump, min_prop, None)
-            max_value = getattr(heat_pump, max_prop, None)
-            step = getattr(heat_pump, step_prop, None) or 1.0
-            is_read_only = getattr(heat_pump, read_only_prop, True)
-
             if (
-                value is not None
-                and min_value is not None
-                and max_value is not None
-                and not is_read_only
+                getattr(heat_pump, value_prop) is not None
+                and getattr(heat_pump, min_prop) is not None
+                and getattr(heat_pump, max_prop) is not None
+                and not getattr(heat_pump, read_only_prop)
             ):
                 numbers.append(
                     ThermiaGenericNumber(
@@ -178,9 +172,9 @@ def create_numbers(coordinator: ThermiaDataUpdateCoordinator):
                         unique_id_suffix,
                         value_prop,
                         setter_name,
-                        min_value,
-                        max_value,
-                        step,
+                        min_prop,
+                        max_prop,
+                        step_prop,
                         icon,
                         unit,
                         device_class,
