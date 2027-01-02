@@ -54,7 +54,7 @@ class ThermiaGenericSensor(
     @property
     def unique_id(self):
         """Return the unique ID of the sensor."""
-        return f"{self.coordinator.data.heat_pumps[self.idx].name}_{self._sensor_name.lower().replace(' ', '_')}"
+        return f"{self.coordinator.data.heat_pumps[self.idx].id}_{self._sensor_name.lower().replace(' ', '_')}"
 
     @property
     def icon(self):
