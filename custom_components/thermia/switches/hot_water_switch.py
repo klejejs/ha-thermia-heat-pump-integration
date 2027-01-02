@@ -33,7 +33,7 @@ class ThermiaHotWaterSwitch(
     @property
     def unique_id(self):
         """Return the unique ID of the switch."""
-        return f"{self.coordinator.data.heat_pumps[self.idx].name}_hot_water"
+        return f"{self.coordinator.data.heat_pumps[self.idx].id}_hot_water"
 
     @property
     def icon(self):

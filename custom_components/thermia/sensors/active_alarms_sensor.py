@@ -31,7 +31,7 @@ class ThermiaActiveAlarmsSensor(
     @property
     def unique_id(self):
         """Return the unique ID of the sensor."""
-        return f"{self.coordinator.data.heat_pumps[self.idx].name}_active_alarms"
+        return f"{self.coordinator.data.heat_pumps[self.idx].id}_active_alarms"
 
     @property
     def icon(self):

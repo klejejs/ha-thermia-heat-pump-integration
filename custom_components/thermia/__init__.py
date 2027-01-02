@@ -14,6 +14,7 @@ from ThermiaOnlineAPI import NetworkException, Thermia
 
 from .const import CONF_PASSWORD, CONF_USERNAME, DEBUG_ACTION_NAME, DOMAIN
 from .coordinator import ThermiaDataUpdateCoordinator
+from .migration import async_migrate_unique_ids
 from .services import ThermiaServicesSetup
 
 PLATFORMS: list[str] = [
@@ -55,6 +56,8 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry):
         raise ConfigEntryNotReady
 
     hass.data[DOMAIN][config_entry.entry_id] = coordinator
+
+    async_migrate_unique_ids(hass, config_entry, coordinator)
 
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
 
