@@ -25,9 +25,9 @@ def async_migrate_unique_ids(
         if device is None:
             continue
 
-        # The device still has the name from the last start. Entities created
-        # without a name start with "None".
-        for name in filter(None, (heat_pump.name, device.name, "None")):
+        # The device still has the name from the last start, which the entities in
+        # use have too. Entities created without a name start with "None".
+        for name in filter(None, (device.name, heat_pump.name, "None")):
             for entity in er.async_entries_for_device(
                 entity_registry, device.id, include_disabled_entities=True
             ):
