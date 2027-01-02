@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
@@ -11,7 +12,9 @@ from .coordinator import ThermiaDataUpdateCoordinator
 
 @callback
 def async_migrate_unique_ids(
-    hass: HomeAssistant, coordinator: ThermiaDataUpdateCoordinator
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    coordinator: ThermiaDataUpdateCoordinator,
 ) -> None:
     """Replace the heat pump's name in unique IDs with its ID.
 
@@ -21,7 +24,9 @@ def async_migrate_unique_ids(
     entity_registry = er.async_get(hass)
 
     for heat_pump in coordinator.data.heat_pumps:
-        device = device_registry.async_get_device(identifiers={(DOMAIN, heat_pump.id)})
+        device = device_registry.async_get_device_by_identifier(
+            (DOMAIN, heat_pump.id), config_entry.entry_id
+        )
         if device is None:
             continue
 
